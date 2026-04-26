@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《浪花儿》个人观影记录</title>
+  <meta name="description" content="《浪花儿》观后感与叙事短片回看页面" />
+  <meta property="og:title" content="《浪花儿》个人观影记录" />
+  <meta property="og:description" content="二刷《浪花儿》观后感与叙事短片回看" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='34' font-family='serif' fill='%23d9a441'%3E浪%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --text: #f1f1f1;
+      --muted: #b8b8b8;
+      --accent: #d9a441;
+      --border: rgba(217, 164, 65, 0.35);
+      --shadow: 0 14px 42px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #1b130a 0%, #0d0d0d 45%);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    }
+    .page {
+      width: min(100% - 2rem, 1180px);
+      margin: 0 auto;
+      padding: 1.2rem 0 2rem;
+    }
+    .hero {
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(125deg, rgba(217, 164, 65, 0.2) 0%, rgba(23, 23, 23, 0.94) 36%, rgba(23, 23, 23, 1) 100%);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.1rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .meta {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      background: rgba(13, 13, 13, 0.5);
+      margin-bottom: 0.55rem;
+    }
+    .hero h1 {
+      margin: 0.15rem 0 0.2rem;
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      line-height: 1.24;
+      color: #f7e8c9;
+      letter-spacing: 0.01em;
+      max-width: 28ch;
+    }
+    .title-divider {
+      display: block;
+      width: 64px;
+      height: 2px;
+      background: var(--accent);
+      margin: 0.2rem 0 0.85rem;
+      opacity: 0.85;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: min(64ch, 100%);
+      color: #e8e8e8;
+      line-height: 1.7;
+      font-size: 0.98rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 0.85rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    .card {
+      height: 100%;
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: linear-gradient(180deg, rgba(30, 30, 30, 0.95), rgba(18, 18, 18, 0.95));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(217, 164, 65, 0.08), transparent 40%);
+      pointer-events: none;
+    }
+    .card h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 0.8rem;
+      font-family: "Noto Serif SC", serif;
+      color: #f3dcae;
+      font-size: 1.25rem;
+    }
+    .review-box {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.55);
+      font-size: 0.98rem;
+      line-height: 1.62;
+    }
+    .review-box h3 {
+      font-family: "Noto Serif SC", serif;
+      color: #f3dcae;
+      margin: 0 0 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .review-box .lead-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.9rem;
+    }
+    .review-box .lead-list li {
+      padding: 0.05rem 0;
+      color: #f0e3c5;
+    }
+    .review-box p {
+      margin: 0 0 0.7rem;
+      color: #e8e8e8;
+    }
+    .review-box .line {
+      display: block;
+    }
+    .callout {
+      margin: 0.8rem 0 0;
+      padding: 0.7rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(217, 164, 65, 0.08);
+      font-family: "Noto Serif SC", serif;
+      color: #f3dcae;
+      border-radius: 0 10px 10px 0;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .video-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .video-frame {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      aspect-ratio: 9 / 16;
+      min-height: 560px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080808;
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .footer {
+      margin-top: 0.9rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .video-frame { min-height: 500px; }
+    }
+    @media (max-width: 640px) {
+      .page { width: min(100% - 1.1rem, 1180px); }
+      .card { padding: 1rem; }
+      .video-frame { min-height: 420px; }
+      .review-box { font-size: 0.93rem; line-height: 1.58; }
+      .hero { padding: 1rem 0.9rem 0.85rem; }
+      .hero-lead { font-size: 0.96rem; line-height: 1.62; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="meta">Personal Movie Journal</span>
+      <h1>《浪花儿》——记录每一个当下。</h1>
+      <span class="title-divider" aria-hidden="true"></span>
+      <p class="hero-lead">从“谁的青春不迷茫”的共鸣，到“感谢每一段并肩同行”的回望，这部作品让我再次确认：真正能打动人的，从来不是被制造出来的热闹，而是被看见、被记录的现实与人心。</p>
+    </section>
+
+    <section class="layout">
+      <article class="card">
+        <h2>浪花儿观后感</h2>
+        <div class="review-box">
+          <h3>二刷《浪花儿》</h3>
+          <ul class="lead-list">
+            <li>谁的青春不迷茫</li>
+            <li>感谢每一个工作过的公司</li>
+            <li>感谢一路来同行过的朋友、同事</li>
+          </ul>
+          <p>
+            <span class="line">4月9号，心血来潮问齐导《浪花儿》啥时候公映？</span>
+            <span class="line">刚好4月15号《浪花儿》有次观影，就二刷了。（就是缘分啊）</span>
+          </p>
+          <p>
+            <span class="line">开头前20秒，会觉得镜头不够考究。</span>
+            <span class="line">随着内容的推进，就发觉：</span>
+            <span class="line">这编剧得多有思想深度、多么有生活，</span>
+            <span class="line">能想出那么多有趣、经得起反复推敲的台词；</span>
+            <span class="line">导演得多有才，能将喜剧、现实、悲剧等融合得那么自然。</span>
+          </p>
+          <p>
+            <span class="line">在了解了整个过程后，会明白：</span>
+            <span class="line">哦，这是个纪录片，是现实生活中的年轻人们，</span>
+            <span class="line">他们对未来的迷茫、对生活的热爱、心中的理想主义、以及面对困境的挣扎等，</span>
+            <span class="line">以及导演坚持多年的记录与看见，</span>
+            <span class="line">共同成就了这个作品。</span>
+          </p>
+          <p>
+            <span class="line">看着片中人物们初入社会的迷茫和挣扎，想起了我刚毕业时也迷茫过、找人聊。</span>
+            <span class="line">现在想来：</span>
+            <span class="line">非常感谢每一个工作过的公司，</span>
+            <span class="line">也感谢一路来同行过的朋友、同事。</span>
+          </p>
+          <p>
+            <span class="line">AI冲击很大，在影视行业，AI也在颠覆很多。</span>
+            <span class="line">但一切的背后都是人、是现实且真实人们内心的故事，才能激起大家的喜欢。</span>
+          </p>
+          <blockquote class="callout">与其去编写、构思或创造故事，不如记录每一个当下。</blockquote>
+        </div>
+      </article>
+
+      <article class="card video-card">
+        <h2>叙事短片</h2>
+        <div class="video-frame">
+          <video controls preload="metadata">
+            <source src="./浪花儿_v2_9x16_h264.mp4" type="video/mp4" />
+            您的浏览器暂不支持 HTML5 视频播放。
+          </video>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer" id="footer"></footer>
+  </main>
+
+  <script>
+    (function () {
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      document.getElementById("footer").textContent = "记录更新于 " + y + "-" + m + "-" + d;
+    })();
+  </script>
+</body>
+</html>
